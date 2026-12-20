@@ -1,0 +1,10 @@
+services:
+  changedetection:
+    image: dgtlmoon/changedetection.io:0.71.4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - ./data/changedetection:/datastore
+    environment:
+      - TZ=Asia/Shanghai
