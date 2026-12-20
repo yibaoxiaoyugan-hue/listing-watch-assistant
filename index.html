@@ -1,5 +1,164 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Listing 巡检助手</title><style>
-:root{font-family:Inter,"Microsoft Yahei",sans-serif;color:#252246;background:#f6f5fb;font-size:16px}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}header{height:72px;background:#fff;border-bottom:1px solid #ebe9f2;display:flex;align-items:center;justify-content:space-between;padding:0 6%;gap:15px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}.logo{display:grid;place-items:center;background:#7154de;color:white;width:37px;height:37px;border-radius:12px}.badge{background:#f0ebff;color:#6548c7;border-radius:20px;padding:7px 12px;font-size:13px;font-weight:700}main{max-width:1160px;margin:0 auto;padding:35px 24px 75px}.notice{background:#fff8e8;border:1px solid #f0dfb3;color:#735817;padding:13px 17px;border-radius:12px;font-size:14px;line-height:1.6}.hero{display:flex;justify-content:space-between;align-items:end;margin:36px 0 24px;gap:15px}.eyebrow{color:#745cdd;font-size:14px;font-weight:800;letter-spacing:1px}h1{font-size:32px;letter-spacing:-1px;margin:9px 0}p{color:#77758c;line-height:1.7;margin:0}.steps{display:flex;gap:8px;align-items:center;color:#9b99aa;font-size:14px}.steps span{padding:9px 12px;border-radius:20px}.steps .on{background:#eee9ff;color:#694bd4;font-weight:700}.layout{display:grid;grid-template-columns:1.45fr .8fr;gap:22px}.card{background:#fff;border:1px solid #eeedf4;border-radius:18px;padding:28px;box-shadow:0 8px 30px #30245808}h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:0 0 13px}.sub{font-size:14px}.field{margin-top:24px}label{display:block;font-size:14px;font-weight:700;margin-bottom:9px}input,select,textarea{width:100%;border:1px solid #e0ddeb;border-radius:10px;padding:13px;color:#34304c;background:#fff;outline:none}input:focus,select:focus,textarea:focus{border-color:#846be5;box-shadow:0 0 0 3px #ede8ff}textarea{resize:vertical;min-height:115px}.hint{font-size:13px;margin-top:8px;color:#9592a4}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{border:0;border-radius:10px;background:#7254db;color:white;padding:13px 20px;font-weight:700}.btn:hover{background:#6143ca}.btn.secondary{background:#f2effb;color:#6548c7}.btn.plain{background:white;border:1px solid #dedbeb;color:#5b5770}.actions{margin-top:26px;display:flex;gap:10px;justify-content:flex-end}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.check{padding:14px;background:#f8f7fc;border-radius:10px;color:#59556f;font-size:14px}.check b{color:#7759db;margin-right:8px}.smallcard{margin-bottom:18px}.sideicon{width:43px;height:43px;background:#eeeaff;color:#6c4ed5;border-radius:13px;display:grid;place-items:center;font-weight:bold;margin-bottom:17px}.sideitem{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid #f0eff5}.sideitem:last-child{border:0}.sideitem strong{font-size:14px}.sideitem p{font-size:13px;margin-top:4px}.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:21px}.channel{background:#fff;border:1px solid #e5e2ee;padding:17px 8px;border-radius:12px;color:#55516b}.channel.active{border:2px solid #795de0;background:#f7f4ff;color:#6649cd;font-weight:700}.channel i{display:block;font-style:normal;font-size:22px;margin-bottom:8px}.summary{background:#f8f7fc;padding:18px;border-radius:12px;margin-top:20px;line-height:2;font-size:14px}.summary b{color:#463d6a}.success{text-align:center;padding:22px 0}.success .big{display:grid;place-items:center;margin:0 auto 18px;border-radius:50%;width:64px;height:64px;background:#ebe5ff;color:#7154de;font-size:30px}.result{margin-top:22px;border-top:1px solid #efedf5;padding-top:20px}.event{padding:14px;border:1px solid #ece9f3;border-radius:10px;margin-top:10px;font-size:14px;line-height:1.7}.pill{color:#a96e07;background:#fff5da;border-radius:15px;padding:4px 8px;font-size:12px}.hidden{display:none!important}footer{text-align:center;color:#aaa7b8;font-size:13px;margin-top:35px}a{color:#7154de}@media(max-width:760px){header{padding:0 20px}.layout{grid-template-columns:1fr}.hero{display:block}.steps{margin-top:20px;flex-wrap:wrap}.card{padding:21px}.checks{grid-template-columns:1fr}h1{font-size:27px}}
-</style></head><body><header><div class="brand"><span class="logo">◈</span> Listing 巡检助手 <span class="badge">DEMO</span></div><span style="color:#9995a9;font-size:14px">让商品变化不再错过</span></header><main><div class="notice"><b>体验说明：</b>当前为交互演示，使用模拟数据；不会访问亚马逊、保存或发送 Webhook，也不会执行后台定时任务。真实巡检与通知需要接入授权数据源和服务端。</div><div class="hero"><div><div class="eyebrow">LISTING WATCH</div><h1>把重复巡检，交给助手</h1><p>添加商品，选择通知渠道，体验从变化发现到消息提醒的流程。</p></div><div class="steps"><span id="s1" class="on">1 添加商品</span><span id="s2">2 选择通知</span><span id="s3">3 体验巡检</span></div></div><div class="layout"><section class="card"><div id="step1"><h2>先添加要关注的商品</h2><p class="sub">选择站点并输入 ASIN，默认检查常见变化。</p><div class="field"><label for="market">销售站点</label><select id="market"><option value="JP">🇯🇵 日本站</option><option value="US">🇺🇸 美国站</option><option value="UK">🇬🇧 英国站</option><option value="DE">🇩🇪 德国站</option><option value="FR">🇫🇷 法国站</option></select></div><div class="field"><label for="asins">商品 ASIN</label><textarea id="asins" placeholder="请输入 ASIN，一行一个&#10;例如 B0DT4RGDSJ"></textarea><p class="hint">支持批量粘贴，每行一个；最多 100 个。输入的 ASIN 仅用于界面体验。</p></div><div class="field"><label>默认关注这些变化</label><div class="checks"><div class="check"><b>✓</b>商品标题</div><div class="check"><b>✓</b>商品主图</div><div class="check"><b>✓</b>商品价格</div><div class="check"><b>✓</b>页面与购买状态</div></div><p class="hint">真实可监控的字段取决于日后接入的数据源。</p></div><div class="actions"><button class="btn secondary" id="example">填入示例</button><button class="btn" id="next1">下一步</button></div></div><div id="step2" class="hidden"><h2>选择通知方式</h2><p class="sub">选择你习惯的企业沟通工具，体验提醒的展示形式。</p><div class="channels"><button class="channel active" data-channel="飞书"><i>◉</i>飞书</button><button class="channel" data-channel="钉钉"><i>✦</i>钉钉</button><button class="channel" data-channel="企业微信"><i>▣</i>企业微信</button></div><div class="field"><label>机器人连接</label><div class="notice">演示版不会接收或保存机器人地址，也不会发送真实消息。正式版需要服务端安全保存配置并验证连接。</div></div><div class="field"><label for="frequency">预计巡检频率</label><select id="frequency"><option>每天 09:00 和 18:00（北京时间）</option><option>每天 09:00（北京时间）</option></select><p class="hint">此处仅用于展示，演示版没有后台定时任务。</p></div><div class="actions"><button class="btn plain" id="back1">上一步</button><button class="btn" id="next2">查看配置</button></div></div><div id="step3" class="hidden"><h2>准备体验巡检</h2><p class="sub">以下配置用于模拟完整操作流程。</p><div class="summary" id="summary"></div><div class="notice" style="margin-top:18px">点击开始后会生成一条<b>虚构的变化记录</b>，用于展示消息效果；不会开始真实监控。</div><div class="actions"><button class="btn plain" id="back2">上一步</button><button class="btn" id="start">开始模拟巡检</button></div></div><div id="step4" class="hidden"><div class="success"><div class="big">✓</div><h2>模拟巡检已完成</h2><p>下面是虚构的变化记录与提醒预览。</p></div><div class="result"><h3>模拟消息预览 <span class="pill">演示数据</span></h3><div class="event" id="message"></div><p class="hint">未发送真实消息 · 未连接商品数据 · 未创建定时任务</p></div><div class="actions"><button class="btn plain" id="restart">重新体验</button><button class="btn secondary" id="simulate">再模拟一次变化</button></div></div></section><aside><div class="card smallcard"><div class="sideicon">✦</div><h2>它会为你做什么？</h2><p class="sub">把需要逐个检查的商品集中起来，变化一目了然。</p><div class="sideitem"><span>01</span><div><strong>记录每次商品信息</strong><p>首次检查建立基准，后续用于对比。</p></div></div><div class="sideitem"><span>02</span><div><strong>发现变化及时提醒</strong><p>价格、标题、图片等变化集中呈现。</p></div></div><div class="sideitem"><span>03</span><div><strong>人工确认并处理</strong><p>变化不一定是异常，由运营人员核实。</p></div></div></div><div class="card"><h3>关于这个 Demo</h3><p class="sub">这是产品流程演示，不会声称已经接入亚马逊。后续可接入有权限的数据源、持续运行的定时服务和企业机器人。</p></div></aside></div><footer>Listing Watch · 让运营把时间留给更重要的事</footer></main><script>
-let step=1, channel='飞书', ids=[], count=0;const $=id=>document.getElementById(id);function show(n){step=n;[1,2,3,4].forEach(i=>$('step'+i).classList.toggle('hidden',i!==n));[1,2,3].forEach(i=>$('s'+i).classList.toggle('on',i===Math.min(n,3)));window.scrollTo({top:0,behavior:'smooth'})}function safe(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function validate(){ids=[...new Set($('asins').value.toUpperCase().split(/[\s,，;；]+/).filter(Boolean))];if(!ids.length||ids.length>100||ids.some(x=>! /^[A-Z0-9]{10}$/.test(x))){alert('请输入 1–100 个有效 ASIN，每个 ASIN 应为 10 位英文字母或数字。');return false}return true}$('example').onclick=()=>{$('asins').value='B0DT4RGDSJ\nB0DCBB2YTR'};$('next1').onclick=()=>{if(validate())show(2)};$('back1').onclick=()=>show(1);$('back2').onclick=()=>show(2);document.querySelectorAll('.channel').forEach(b=>b.onclick=()=>{channel=b.dataset.channel;document.querySelectorAll('.channel').forEach(x=>x.classList.toggle('active',x===b))});$('next2').onclick=()=>{$('summary').innerHTML='站点：<b>'+safe($('market').selectedOptions[0].textContent)+'</b><br>商品数量：<b>'+ids.length+' 条</b><br>通知方式：<b>'+safe(channel)+'</b>（仅预览）<br>巡检频率：<b>'+safe($('frequency').value)+'</b>（未启用）<br>默认关注：<b>标题、主图、价格、页面与购买状态</b>';show(3)};function render(){let a=ids[count%ids.length], events=[['价格变化','原价格：¥5,980<br>当前价格：¥4,980'],['标题变化','原内容：无线麦克风<br>新内容：无线麦克风 Pro'],['主图可能变化','系统检测到图片标识不同，请人工核实']];let e=events[count%events.length];$('message').innerHTML='<b>🔔 模拟通知 · '+safe(channel)+'</b><br>站点：'+safe($('market').selectedOptions[0].textContent)+'<br>ASIN：'+safe(a)+'<br>变化：<b>'+e[0]+'</b><br>'+e[1]+'<br>建议：请进入商品页面核实。<br><span style="color:#999">以上全部为演示数据</span>';count++}$('start').onclick=()=>{render();show(4)};$('simulate').onclick=render;$('restart').onclick=()=>show(1);
-</script></body></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASIN Watch · 监控工作台</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#213652;font:13px/1.6 "Microsoft YaHei",sans-serif}aside{width:190px;position:fixed;inset:0 auto 0 0;background:white;border-right:1px solid #e8edf5;padding:26px 14px;display:flex;flex-direction:column;gap:10px}.brand{font-size:19px;color:#2563eb;font-weight:700;margin:0 8px 30px}nav button{display:block;width:100%;text-align:left;border:0;margin:6px 0;background:white;color:#687b96;padding:12px}.active{background:#edf3ff!important;color:#2563eb!important;border-left:3px solid #3b73ef!important}.sidefoot{margin-top:auto;background:#f5f8fe;padding:14px;border-radius:12px}main{margin-left:190px;padding:24px;max-width:1900px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}h1{font-size:23px;margin:0}p,small{color:#8290a6}h2{font-size:15px;margin:0 0 12px}button,input,textarea,select{font:inherit;border:1px solid #e3eaf5;background:#f7f9fe;color:#345174;border-radius:8px;padding:8px 10px;min-width:0}button{cursor:pointer;color:#2563eb}button:hover{background:#eaf1ff}button:disabled{opacity:.5}input,textarea{width:100%}input[type=checkbox]{width:auto;accent-color:#3478f6}textarea{resize:vertical}input:focus,textarea:focus{outline:2px solid #adc8ff}a{color:#3268c7;text-decoration:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);background:white;border-radius:13px;padding:15px 22px;margin-bottom:18px}.stats strong{font-size:22px;color:#2563eb;display:block}.stats span{color:#8c9aae}.topgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-bottom:18px}.card,form{background:white;border-radius:14px;padding:20px;box-shadow:0 8px 26px #233b5b05;min-width:0}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row input{flex:1}.row label{margin:0}label{font-weight:600;display:block;margin-bottom:7px}section{margin:12px 0}form small{font-size:11px}form>small{display:block;margin:6px 0}#store{margin-top:7px}.options{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.options label{font-size:11px;font-weight:400;white-space:nowrap}.options input{vertical-align:middle}#go{background:#3068eb;color:white;border:0;margin-top:10px;padding:9px 20px}#form>section{margin:12px 0}#minutes,#at{max-width:90px}#form textarea{height:48px}#example-title{margin:0}#preview section{margin:0!important}#preview article{border-top:3px solid #3269ef!important;border-radius:8px;padding:16px;font-size:12px}#preview p{font-size:11px}#preview small{font-size:10px}#preview div[style*="pre-wrap"]{max-height:260px;overflow:auto}#tools{margin:12px 0}#list{overflow:auto;max-height:650px;border:1px solid #e8edf6;border-radius:9px}table{border-collapse:separate;border-spacing:0;width:100%;font-size:12px}th,td{text-align:left;padding:12px;border-bottom:1px solid #edf1f7;min-width:155px;max-width:270px;vertical-align:top;background:white}th{position:sticky;top:0;background:#f4f7fc;color:#7d8da6;font-weight:500;z-index:2}td:first-child,th:first-child{position:sticky;left:0;min-width:240px;z-index:1;border-right:1px solid #edf1f7}th:first-child{z-index:3}td small{display:block}td details{max-width:240px;overflow-wrap:anywhere}td details div{max-height:240px;overflow:auto;white-space:pre-wrap}td summary{cursor:pointer;color:#4a6c9b}td button{padding:4px 8px;font-size:11px}#empty{padding:30px;text-align:center;color:#90a0b7}.tag{color:#3474e9;background:#edf4ff;padding:3px 8px;border-radius:20px;font-size:11px}.tag.purple{color:#8b5fda;background:#f4edff}.panels[hidden],[hidden]{display:none!important}.groupcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.groupcards strong{font-size:30px;color:#3675ef;display:block}#result{position:fixed;bottom:18px;left:220px;max-width:70vw;background:#223d69;color:white;border-radius:10px;padding:12px 22px;z-index:10}#result:empty{display:none}#search{width:240px}footer{color:#96a4ba;font-size:11px;padding:18px 0}@media(max-width:1000px){aside{width:155px}main{margin-left:155px;padding:16px}.topgrid{grid-template-columns:1fr}.options{grid-template-columns:repeat(5,1fr)}}@media(max-width:600px){aside{position:static;width:100%;padding:12px}.brand,.sidefoot{display:none}nav{display:flex}nav button{margin:0;padding:8px}main{margin:0;padding:12px}.stats{padding:12px;gap:8px}.options{grid-template-columns:repeat(3,1fr)}header{flex-wrap:wrap}.groupcards{grid-template-columns:1fr}#result{left:12px}}
+td:first-child,th:first-child{width:260px;min-width:260px;max-width:260px;left:0;z-index:3}td:nth-child(2),th:nth-child(2){position:sticky;left:260px;width:240px;min-width:240px;max-width:240px;z-index:3;border-right:1px solid #dce5f1;box-shadow:5px 0 8px -6px #51657d55}th:first-child,th:nth-child(2){z-index:5;background:#f4f7fc}td:nth-child(2){background:#fff}</style><aside><div class="brand">◉ ASIN Watch</div><nav><button class="active" data-page="monitor">◉　ASIN 监控</button><button data-page="groups">▥　监控分组</button><button data-page="logs">◷　监控工作日志</button></nav><div class="sidefoot">监控概况<br><strong id="sidecount">0</strong> 个监控任务<br><small id="live">正在连接…</small></div></aside><main><header><div><h1 id="page-title">ASIN 监控</h1><small>自动追踪商品页面变化，重要变更及时通知</small></div><input id="search" placeholder="⌕ 搜索 ASIN / 商品名称"></header><div class="stats"><div><strong id="total">0</strong><span>监控商品</span></div><div><strong id="self">0</strong><span>自有商品</span></div><div><strong id="rival">0</strong><span>竞品商品</span></div><div><strong id="lasttime">—</strong><span>最近检查</span></div></div><div class="panels" id="monitor"><div class="topgrid"><div><form id="form"><h2>创建监控任务</h2>
+<div class="row"><label>1　监控对象</label><select id="group"><option>自有</option><option>竞品</option></select><select id="site" aria-label="站点"><option value="com">美国站</option><option value="co.uk">英国站</option><option value="de">德国站</option><option value="co.jp">日本站</option><option value="ca">加拿大站</option><option value="fr">法国站</option><option value="it">意大利站</option><option value="es">西班牙站</option><option value="com.au">澳洲站</option></select></div>
+<div class="row" style="margin:8px 0"><select id="postal" aria-label="配送邮编"></select><input id="postal-custom" hidden placeholder="输入自定义邮编"><select id="currency" aria-label="货币"></select></div><small>国家切换时自动选择首都地区邮编及本地货币。城市包含多个邮编，此处为示例配送地区。可选择自定义邮编。修改后重新建立基线。</small><textarea id="asin" rows="2" placeholder="批量粘贴 ASIN，用换行、空格或逗号分隔，例如 B0D1XD1ZV3"></textarea>
+<input id="store" placeholder="或粘贴 Amazon 店铺链接 https://www.amazon.com/stores/…">
+<small>店铺按网址识别站点，定期添加新发现的商品。只读取公开 HTML 和可识别的下一页，最多 20 页，无法保证全店覆盖。已有商品不会被店铺重复添加。</small>
+<small>副图按缩略图列表比较。A+ 比较文字和图片地址。报价数量为页面展示数量，可能与独立卖家数不同。父子变体比较公开关系，不能直接断定拆分或合并。</small><section><label>2　哪些变化需要通知？</label><div class="options" id="fields"></div></section>
+<div class="row"><label>3　检查时间</label><select id="mode"><option value="interval">每隔几分钟</option><option value="daily">每天固定时间</option></select><input id="minutes" type="number" value="30" min="1" max="10080" aria-label="分钟"><input id="at" type="time" value="09:00" hidden></div>
+<small>按电脑本地时间。添加后先检查一次，再按计划排队，商品多时可能延迟。</small>
+<section><div class="row"><label>4　接收通知</label><select id="platform"><option>飞书</option><option>钉钉</option><option>企业微信</option></select></div>
+<div class="row"><input type="password" id="hook" autocomplete="off" placeholder="粘贴群机器人 Webhook"><button type="button" id="test">发送测试消息</button></div>
+<small id="hint"></small><br><small>仅支持普通文本机器人，不支持加签。密钥明文保存在本机。重新提交相同 ASIN 会更新设置，店铺设置同步至关联商品。</small></section>
+<button id="go">开始监控</button></form></div><div class="card" id="preview"><section aria-labelledby="example-title" style="margin:30px 0 40px">
+<h2 id="example-title">通知效果示例</h2>
+<p>以下为模拟数据，用于预览飞书、钉钉和企业微信群收到的文本内容，不代表真实商品变化，也不会发送消息。</p>
+<article style="background:#edf7f5;border-color:#bcded6">
+<div style="font-weight:bold;color:#087967;margin-bottom:12px">机器人 · ASIN 商品提醒</div>
+<div style="white-space:pre-wrap;overflow-wrap:anywhere">【ASIN 变更】竞品 com/B0D1XD1ZV3
+商品：示例无线耳机
+检查时间：2026-12-20 09:00:00（运行电脑本地时间）
+
+价格：$199.99 → $179.99
+星级：4.5 → 4.4
+评论数量：1234 → 1250
+Coupon：Save 5% → Save 10%
+Buy Box 卖家：示例卖家 A → 示例卖家 B
+父ASIN：B000000001 → B000000002
+
+商品链接：<a href="https://www.amazon.com/dp/B0D1XD1ZV3" target="_blank" rel="noopener">https://www.amazon.com/dp/B0D1XD1ZV3</a></div>
+</article>
+<small>仅发送已勾选且前后均成功读取的变化字段。首次读取建立基线。图片变化目前显示地址，A+ 变化显示内容摘要值，父子关系变化需人工核对。点击表单中的“发送测试消息”，可以验证自己的机器人是否能收到连接测试。</small>
+</section>
+</div></div><div class="card"><h2>监控列表 · 全部商品字段</h2><small>向右滚动查看所有字段。展开单元格查看完整内容，未读取值保留历史快照。仅勾选字段发生变化时通知。</small><div class="row" id="tools"><select id="filter"><option>全部</option><option>自有</option><option>竞品</option><option>未分类</option></select><button id="all">全选当前组</button><button id="own">移至自有</button><button id="other">移至竞品</button><button id="remove">删除所选</button></div><div id="list"></div></div></div><div class="panels card" id="groups" hidden><h2>监控分组</h2><p>按商品归属查看。点击分组可打开相应商品，勾选列表记录后可批量调整分组。</p><div class="groupcards" id="groupcards"></div></div><div class="panels card" id="logs" hidden><h2>监控工作日志</h2><p>展示检查时间、结果与变化记录。每个任务保留最近 100 条检查记录，新增日志从本次升级后开始。</p><div style="overflow:auto" id="logtable"></div></div><footer>ASIN Watch　·　公开页面监控　·　保持本机服务运行</footer></main><div id="result" role="status"></div><script>
+const $=id=>document.getElementById(id), selected=new Set()
+let data={items:[]},last='',visible=[]
+for(const [v,n] of Object.entries({'状态':'失效与恢复','目标':'跳转到其他商品','标题':'标题','价格':'价格','库存描述':'库存描述','主图':'主图','副图':'副图','五点描述':'五点描述','A+':'A+','星级':'星级','评论数量':'评论数量','BSR':'BSR','优惠信息':'优惠信息','Coupon':'Coupon','Buy Box 卖家':'Buy Box 卖家','报价数量':'报价数量','父ASIN':'父ASIN','变体ASIN':'变体ASIN'}))$('fields').insertAdjacentHTML('beforeend','<label><input type="checkbox" checked value="'+v+'"> '+n+'</label>')
+function hint(){$('hint').textContent=data.saved&&$('platform').value==='飞书'?'留空使用本机默认飞书机器人。':'请填写当前平台的机器人地址。'}
+$('platform').onchange=()=>{$('hook').value='';hint()}
+$('mode').onchange=()=>{$('minutes').hidden=$('minutes').disabled=$('mode').value==='daily';$('at').hidden=!$('minutes').hidden}
+
+const countries={'com':['美国','华盛顿','USD',['20001','20002','20003']],'co.uk':['英国','伦敦','GBP',['SW1A 1AA','SW1A 2AA','WC2N 5DU']],'de':['德国','柏林','EUR',['10115','10117','10119']],'co.jp':['日本','东京','JPY',['1638001','1000001','1600023']],'ca':['加拿大','渥太华','CAD',['K1A 0A9','K1P 1J1','K1N 5T2']],'fr':['法国','巴黎','EUR',['75001','75002','75003']],'it':['意大利','罗马','EUR',['00184','00185','00186']],'es':['西班牙','马德里','EUR',['28001','28002','28003']],'com.au':['澳大利亚','堪培拉','AUD',['2600','2601','2602']]}
+for(const code of ['USD','GBP','EUR','JPY','CAD','AUD','CNY']){const o=document.createElement('option');o.value=code;o.textContent=code+({JPY:' · 日元',USD:' · 美元',GBP:' · 英镑',EUR:' · 欧元',CAD:' · 加元',AUD:' · 澳元',CNY:' · 人民币'}[code]);$('currency').append(o)}
+function updateCountry(){
+const c=countries[$('site').value];$('postal').replaceChildren()
+for(const code of c[3]){const o=document.createElement('option');o.value=code;o.textContent=c[1]+' · '+code;$('postal').append(o)}
+const o=document.createElement('option');o.value='custom';o.textContent='自定义邮编';$('postal').append(o)
+$('currency').value=c[2];$('postal-custom').hidden=true
+}
+$('site').onchange=updateCountry
+$('postal').onchange=()=>{$('postal-custom').hidden=$('postal').value!=='custom'}
+updateCountry()
+const columns=['状态','目标','标题','价格','库存描述','主图','副图','五点描述','A+','星级','评论数量','BSR','优惠信息','Coupon','Buy Box 卖家','报价数量','父ASIN','变体ASIN']
+const labels={'状态':'失效与恢复','目标':'跳转到其他商品'}
+let page='monitor'
+function openPage(id){
+page=id;document.querySelectorAll('.panels').forEach(n=>n.hidden=n.id!==id)
+document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('active',n.dataset.page===id))
+$('page-title').textContent={monitor:'ASIN 监控',groups:'监控分组',logs:'监控工作日志'}[id]
+if(id==='logs')loadLogs()
+}
+document.querySelectorAll('nav button').forEach(n=>n.onclick=()=>openPage(n.dataset.page))
+function cell(row,value){const c=document.createElement('td');c.textContent=value;row.append(c);return c}
+function render(){
+const query=$('search').value.toLowerCase()
+visible=data.items.filter(x=>($('filter').value==='全部'||x.group===$('filter').value)&&(x.id+' '+(x.old?.标题||'')).toLowerCase().includes(query))
+$('total').textContent=data.items.filter(x=>!x.id.includes('/store-')).length
+$('sidecount').textContent=data.items.length
+$('self').textContent=data.items.filter(x=>x.group==='自有'&&!x.id.includes('/store-')).length
+$('rival').textContent=data.items.filter(x=>x.group==='竞品'&&!x.id.includes('/store-')).length
+const latest=Math.max(0,...data.items.map(x=>x.time||0))
+$('lasttime').textContent=latest?new Date(latest*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'—'
+$('groupcards').replaceChildren()
+for(const g of ['自有','竞品','未分类']){
+const card=document.createElement('div');card.className='card'
+const n=document.createElement('strong');n.textContent=data.items.filter(x=>x.group===g).length
+const name=document.createElement('h2');name.textContent=g
+const b=document.createElement('button');b.textContent='查看监控商品 →';b.onclick=()=>{$('filter').value=g;selected.clear();$('search').value='';openPage('monitor');render()}
+const geo=document.createElement('small');geo.textContent=[...new Set(data.items.filter(x=>x.group===g).map(x=>countries[x.id.split('/')[0]]?.[0]||x.id.split('/')[0]))].join(' / ')||'暂无国家';card.append(name,n,geo,document.createElement('br'),b);$('groupcards').append(card)
+}
+$('remove').textContent='删除所选 ('+selected.size+')'
+$('list').replaceChildren()
+if(!visible.length){const e=document.createElement('div');e.id='empty';e.textContent='当前没有匹配的监控任务';$('list').append(e);return}
+const table=document.createElement('table'),h=document.createElement('tr')
+for(const name of ['商品 / ASIN','操作','分组 / 国家','最近检查结果','检查计划',...columns.map(x=>labels[x]||x)]){let th=document.createElement('th');th.textContent=name;h.append(th)}
+const thead=document.createElement('thead');thead.append(h);table.append(thead)
+for(const x of visible){
+const tr=document.createElement('tr'),first=cell(tr,'')
+const c=document.createElement('input');c.type='checkbox';c.checked=selected.has(x.id)
+c.onchange=()=>{if(c.checked)selected.add(x.id);else selected.delete(x.id);$('remove').textContent='删除所选 ('+selected.size+')'}
+const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent=x.id.includes('/store-')?'店铺扫描任务':x.id.split('/')[1]
+const sub=document.createElement('small');sub.textContent=x.old?.标题||x.url
+first.append(c,' ',a,sub)
+const g=cell(tr,'');const tag=document.createElement('span');tag.className='tag'+(x.group==='竞品'?' purple':'');tag.textContent=x.group;g.append(tag);const country=document.createElement('small');country.textContent=countries[x.id.split('/')[0]]?.[0]||x.id.split('/')[0];g.append(country);const delivery=document.createElement('small');delivery.textContent='邮编 '+(x.postal||'未设置')+' · '+(x.currency||'未设置');g.append(delivery)
+const result=cell(tr,x.busy?(x.running?'● 正在读取':'◷ 排队中'):(x.log||'等待首次检查'))
+result.style.minWidth='230px';result.style.whiteSpace='pre-wrap'
+const ctx=document.createElement('small');ctx.textContent=x.busy?'已保存 '+(x.postal||'未设置邮编')+' / '+(x.currency||'默认货币')+' · 正在核验配送地区':x.context_status||'配送地区尚未确认';result.append(ctx);const plan=cell(tr,x.settings[1]);const t=document.createElement('small');t.textContent=x.time?'上次 '+new Date(x.time*1000).toLocaleString():'尚未检查';const next=document.createElement('small');next.textContent=x.next?'下次约 '+new Date(x.next*1000).toLocaleString():'首次已排队';plan.append(t,next)
+for(const f of columns){
+const td=cell(tr,'');const v=x.old?.[f],missing=x.missing?.includes(f),enabled=x.settings[2].includes(f)
+if(v===undefined){td.textContent=x.id.includes('/store-')?'—':'未读取'}
+else if(String(v).length>65||['主图','副图','A+','五点描述'].includes(f)){
+const detail=document.createElement('details'),sum=document.createElement('summary'),full=document.createElement('div')
+sum.textContent=String(v).slice(0,45)+(String(v).length>45?'…':'')+' 展开'
+full.textContent=v
+if(['主图','副图'].includes(f)){
+full.textContent=''
+let urls=f==='主图'?[v]:[];try{if(f==='副图')urls=JSON.parse(v)}catch{}
+for(const u of urls){if(typeof u==='string'&&u.startsWith('https://')){const link=document.createElement('a');link.href=u;link.target='_blank';link.rel='noopener';link.textContent='查看图片 ↗';full.append(link,document.createElement('br'))}}
+}
+detail.append(sum,full);td.append(detail)
+}else td.textContent=v
+const note=document.createElement('small');note.textContent=(missing?'本轮未读取 · 历史值':'')+(!enabled?' · 未启用通知':'');td.append(note)
+}
+const ops=cell(tr,'')
+for(const [label,action] of [['立即检查','check'],['删除','remove']]){
+const b=document.createElement('button');b.textContent=label;b.disabled=action==='check'&&x.busy;b.onclick=()=>post(action,[x.id]);ops.append(b,' ')
+}
+const view=document.createElement('button');view.textContent='工作日志';view.onclick=()=>{$('search').value=x.id;openPage('logs')};ops.append(view)
+tr.insertBefore(ops,tr.children[1])
+table.append(tr)
+}
+$('list').append(table)
+}
+$('search').oninput=()=>{render();if(page==='logs')loadLogs()}
+async function loadLogs(){
+try{
+const logs=await(await fetch('/logs')).json(),q=$('search').value.toLowerCase()
+$('logtable').replaceChildren()
+const table=document.createElement('table'),head=document.createElement('tr')
+for(const x of ['检查时间','商品 / ASIN','分组','检查结果']){const th=document.createElement('th');th.textContent=x;head.append(th)}
+table.append(head)
+for(const l of logs.filter(x=>(x.id+' '+x.log).toLowerCase().includes(q))){
+const tr=document.createElement('tr');for(const v of [new Date(l.time*1000).toLocaleString(),l.id,l.group,l.log]){const td=cell(tr,v);td.style.whiteSpace='pre-wrap'}table.append(tr)
+}
+$('logtable').append(table)
+}catch{$('logtable').textContent='日志读取失败，请检查本机服务'}}
+setInterval(()=>{if(page==='logs')loadLogs()},5000)
+
+async function refresh(){
+try{const d=await (await fetch('/list')).json()
+$('live').textContent='● 运行中 · '+d.items.length+' 项'
+if(JSON.stringify(d)!==last){last=JSON.stringify(d);data=d;hint();render()}
+}catch{$('live').textContent='服务离线，请双击 Start.cmd'}}
+async function post(action,ids=[],group=$('group').value){
+if(action==='remove'&&ids.length&&!confirm('确认删除 '+ids.length+' 项？删除店铺不会删除已导入商品。删除商品会阻止现有店铺再次添加它。'))return
+const out=$('result')
+try{
+const d={ids,group}
+if(['add','test'].includes(action))Object.assign(d,{postal:$('postal').value==='custom'?$('postal-custom').value:$('postal').value,currency:$('currency').value,asin:$('asin').value,site:$('site').value,store:$('store').value,fields:Array.from(document.querySelectorAll('#fields input:checked'),i=>i.value),at:$('at').hidden?'':$('at').value,minutes:$('minutes').hidden?30:$('minutes').value,platform:$('platform').value,hook:$('hook').value})
+out.textContent='处理中…'
+const r=await fetch('/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+out.textContent=await r.json()
+if(r.ok){selected.clear();last='';if(action==='add'){$('asin').value=$('store').value='';$('filter').value='全部'}}
+await refresh()
+}catch{out.textContent='连接失败，请检查服务'}}
+$('form').onsubmit=e=>{e.preventDefault();post('add')}
+$('test').onclick=()=>post('test')
+$('filter').onchange=()=>{selected.clear();render()}
+$('all').onclick=()=>{if(selected.size===visible.length)selected.clear();else visible.forEach(x=>selected.add(x.id));render()}
+$('own').onclick=()=>post('group',[...selected],'自有')
+$('other').onclick=()=>post('group',[...selected],'竞品')
+$('remove').onclick=()=>post('remove',[...selected])
+refresh();setInterval(refresh,3000)
+</script></html>

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+private.txt
+web-data.json
+state.json
+*.tmp
+*.log
+.env
+.env.*

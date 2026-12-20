@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780">
+<rect width="1280" height="780" fill="#f3f6fb"/><rect width="190" height="780" fill="white"/>
+<g font-family="Microsoft YaHei,Arial,sans-serif" fill="#233b5b">
+<text x="22" y="45" font-size="22" fill="#3068eb" font-weight="bold">◉ ASIN Watch</text>
+<rect x="12" y="88" width="166" height="44" rx="8" fill="#edf3ff"/><text x="27" y="116" fill="#3068eb">◉ ASIN 监控</text>
+<text x="27" y="163">▥ 监控分组</text><text x="27" y="210">◷ 监控工作日志</text>
+<text x="220" y="45" font-size="25" font-weight="bold">ASIN 商品监控工作台</text><text x="220" y="74" fill="#8492a8">自动追踪商品页面变化，重要变更通知到群</text>
+<rect x="218" y="100" width="1030" height="85" rx="12" fill="white"/>
+<g fill="#3068eb" font-size="26"><text x="245" y="138">04</text><text x="500" y="138">03</text><text x="750" y="138">01</text><text x="1000" y="138">15:49</text></g>
+<g fill="#8492a8" font-size="13"><text x="245" y="163">监控商品</text><text x="500" y="163">自有商品</text><text x="750" y="163">竞品商品</text><text x="1000" y="163">最近检查</text></g>
+<rect x="218" y="204" width="630" height="290" rx="12" fill="white"/><rect x="866" y="204" width="382" height="290" rx="12" fill="white"/>
+<text x="240" y="236" font-size="18" font-weight="bold">创建监控任务</text>
+<text x="240" y="273">自有商品　 ▾　　 日本站　 ▾　　 东京 1638001　 /　 JPY</text>
+<rect x="240" y="289" width="585" height="40" rx="7" fill="#f4f7fd"/><text x="253" y="315" fill="#8191a8">批量输入 ASIN 或粘贴店铺链接</text>
+<text x="240" y="355" fill="#3068eb">☑ 价格　☑ 库存　☑ 主图　☑ A+　☑ Coupon</text>
+<text x="240" y="388">每隔 30 分钟　 ▾　　 飞书　 ▾　　 机器人 Webhook</text>
+<rect x="240" y="419" width="140" height="40" rx="7" fill="#3068eb"/><text x="265" y="445" fill="white">＋ 开始监控</text>
+<text x="888" y="236" font-size="18" font-weight="bold">通知效果预览</text>
+<rect x="888" y="254" width="338" height="216" rx="8" fill="#f1f6ff"/>
+<text x="904" y="285" fill="#3068eb" font-weight="bold">ASIN Watch · 商品变更提醒</text>
+<text x="904" y="319">【竞品】示例无线耳机</text><text x="904" y="352">价格　$199.99 → $179.99</text><text x="904" y="384">Coupon　5% → 10%</text><text x="904" y="416">评论数量　1,234 → 1,250</text><text x="904" y="448" fill="#3068eb">查看商品详情 ↗</text>
+<rect x="218" y="512" width="1030" height="216" rx="12" fill="white"/>
+<text x="240" y="544" font-size="18" font-weight="bold">监控列表 · 全部商品字段</text>
+<rect x="238" y="560" width="990" height="32" rx="5" fill="#f3f6fc"/><text x="251" y="582" fill="#8797af">商品 / ASIN　　　　 操作　　　　　　 分组 / 国家　　　　 价格　　 库存　　 Coupon　　 更多字段 →</text>
+<text x="251" y="621">B0CM396BR5　　　立即检查 / 删除　　 自有 / 日本　　　 ￥5,990　　有货　　 未读取</text>
+<path d="M240 641H1225" stroke="#edf1f7"/><text x="251" y="672">B0CBPF2ZJ1　　　立即检查 / 删除　　 竞品 / 日本　　　 ￥1,680　　有货　　 未读取</text>
+<text x="240" y="707" font-size="12" fill="#8492a8">商品与操作列冻结 · 横向滚动查看全部字段 · 只对成功读取的变化进行通知</text>
+<text x="220" y="758" font-size="12" fill="#8492a8">界面示意图，数据用于展示布局与流程，不代表当前监控结果或实时价格。</text>
+</g></svg>
